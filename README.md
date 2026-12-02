@@ -9,10 +9,10 @@
 以**管理员身份**打开 Windows PowerShell（自带 5.1 即可），执行：
 
 ```powershell
-irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/<COMMIT_SHA>/run.ps1 | iex
+irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/c75931b1b89ec80fba362674b8f24419afd8cfc9/run.ps1 | iex
 ```
 
-> `<COMMIT_SHA>` 为固定版本号（完整 40 位提交哈希），不随仓库更新漂移。升级方式见文末。
+> `c75931b1b89ec80fba362674b8f24419afd8cfc9` 为固定版本号（完整 40 位提交哈希），不随仓库更新漂移。升级方式见文末。
 
 ## 使用前提
 
@@ -55,7 +55,7 @@ irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/<COMMIT_SHA>/ru
 ## 版本更新
 
 1. 维护者在本地用新密码重新加密生成 `run.ps1` 并提交；
-2. 得到新的提交哈希，替换上面命令中的 `<COMMIT_SHA>`。
+2. 得到新的提交哈希，替换上面命令中的 `c75931b1b89ec80fba362674b8f24419afd8cfc9`。
 
 ## 安全边界
 
