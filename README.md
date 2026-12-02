@@ -9,10 +9,10 @@
 以**管理员身份**打开 Windows PowerShell（自带 5.1 即可），执行：
 
 ```powershell
-irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/0f8246b2893d9885aa76bfe4bf14095a274a6ac8/run.ps1 | iex
+irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/a612bf3fa27630415b41ced1ce818bb8c478ad9b/run.ps1 | iex
 ```
 
-> `0f8246b2893d9885aa76bfe4bf14095a274a6ac8` 为固定版本号（完整 40 位提交哈希），不随仓库更新漂移。升级方式见文末。
+> `a612bf3fa27630415b41ced1ce818bb8c478ad9b` 为固定版本号（完整 40 位提交哈希），不随仓库更新漂移。升级方式见文末。
 
 ## 使用前提
 
@@ -38,7 +38,7 @@ irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/0f8246b2893d988
 - **定位来源（按顺序）**：
   1. 注册表应用列表：64 位 / 32 位 / 当前用户的卸载项里，Publisher 或名称含 `Adobe` 的 `InstallLocation`、`DisplayIcon`；
   2. `App Paths` 中登记的 Adobe 可执行文件；
-  3. 常见目录：`Program Files\Adobe`、`Program Files\Common Files\Adobe`、`Program Files (x86)` 下同名目录、`ProgramData\Adobe`、`%LOCALAPPDATA%\Adobe`；
+  3. 常见目录：`Program Files\Adobe`、`Program Files\Common Files\Adobe`、`Program Files (x86)` 下同名目录、`ProgramData\Adobe`、`%LOCALAPPDATA%\Adobe`，以及**其他盘符**下的 `Program Files\Adobe`、`Program Files (x86)\Adobe`、`Adobe`；
   4. 以上都为空时才回退全扫 `Program Files` 与 `Program Files (x86)`（可能耗时数分钟）；
   5. 仍为空时按提示手动输入目录或 exe 路径。
   定位阶段会打印候选目录、扫描的 exe 数、带签名证书的 exe 数，便于判断漏扫原因。
