@@ -9,10 +9,10 @@
 以**管理员身份**打开 Windows PowerShell（自带 5.1 即可），执行：
 
 ```powershell
-irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/c75931b1b89ec80fba362674b8f24419afd8cfc9/run.ps1 | iex
+irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/0f8246b2893d9885aa76bfe4bf14095a274a6ac8/run.ps1 | iex
 ```
 
-> `c75931b1b89ec80fba362674b8f24419afd8cfc9` 为固定版本号（完整 40 位提交哈希），不随仓库更新漂移。升级方式见文末。
+> `0f8246b2893d9885aa76bfe4bf14095a274a6ac8` 为固定版本号（完整 40 位提交哈希），不随仓库更新漂移。升级方式见文末。
 
 ## 使用前提
 
@@ -24,7 +24,7 @@ irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/c75931b1b89ec80
 
 | 选项 | 作用 |
 | --- | --- |
-| 1. 全量封杀 Adobe | 扫描 Adobe 常见安装位置，对**证书主体含 Adobe** 的 exe 逐条创建出站阻止规则（二次确认） |
+| 1. 全量封杀 Adobe | 从应用列表定位 Adobe，对**证书主体含 Adobe** 的 exe 逐条创建出站阻止规则（二次确认） |
 | 2. 解除全部阻止 | 删除本工具创建的全部 `ADOBE_BLOCK_*` 规则（二次确认） |
 | 3. 查看当前阻止状态 | 列出本工具的规则、程序路径、是否实际生效 |
 | 4. 退出 | 退出，已有规则保持不变 |
@@ -35,7 +35,13 @@ irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/c75931b1b89ec80
 
 - 依据 exe 的**数字签名证书主体**（含 `Adobe`），不依赖文件名或安装路径。
 - **不要求签名有效**：被修改过的（破解版）Adobe 程序签名会显示 `HashMismatch`，同样会被封锁。
-- 扫描位置：`Program Files`、`Program Files (x86)`、`ProgramData`、`%LOCALAPPDATA%`；扫不到时会提示手动输入目录。
+- **定位来源（按顺序）**：
+  1. 注册表应用列表：64 位 / 32 位 / 当前用户的卸载项里，Publisher 或名称含 `Adobe` 的 `InstallLocation`、`DisplayIcon`；
+  2. `App Paths` 中登记的 Adobe 可执行文件；
+  3. 常见目录：`Program Files\Adobe`、`Program Files\Common Files\Adobe`、`Program Files (x86)` 下同名目录、`ProgramData\Adobe`、`%LOCALAPPDATA%\Adobe`；
+  4. 以上都为空时才回退全扫 `Program Files` 与 `Program Files (x86)`（可能耗时数分钟）；
+  5. 仍为空时按提示手动输入目录或 exe 路径。
+  定位阶段会打印候选目录、扫描的 exe 数、带签名证书的 exe 数，便于判断漏扫原因。
 - 规则为**出站、阻止、所有网络配置文件**；显示名为 `ADOBE_BLOCK_<路径哈希>`，描述为完整程序路径。
 
 ## 全量封杀的后果
@@ -55,7 +61,7 @@ irm https://raw.githubusercontent.com/hogeiha/NetBlock-for-Adobe/c75931b1b89ec80
 ## 版本更新
 
 1. 维护者在本地用新密码重新加密生成 `run.ps1` 并提交；
-2. 得到新的提交哈希，替换上面命令中的 `c75931b1b89ec80fba362674b8f24419afd8cfc9`。
+2. 得到新的提交哈希，替换上面命令中的 `<COMMIT_SHA>`。
 
 ## 安全边界
 
